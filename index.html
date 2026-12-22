@@ -1,847 +1,98 @@
-<!DOCTYPE html>
-<html lang="es" id="htmlRoot">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alejandro Sánchez Marcos - Software Engineer</title>
-  <meta name="description"
-    content="Fullstack Engineer especializado en Python y React. Experiencia en desarrollo web, Big Data y soluciones tecnológicas innovadoras.">
-  <meta name="keywords"
-    content="Software Engineer, Python, React, Fullstack Developer, Barcelona, JavaScript, TypeScript">
-
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Alejandro Sánchez Marcos - Software Engineer">
-  <meta property="og:description" content="Fullstack Engineer especializado en Python y React">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/profile.jpeg">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            'noto-sans': ['Noto Sans', 'Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="styles/main.css">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="images/profile.jpeg">
-</head>
-
-<body class="bg-gray-50 dark:bg-gray-900 font-noto-sans transition-colors duration-300">
-  <!-- Header/Navigation -->
-  <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center py-4">
-        <!-- Menu Button (always visible on left) -->
-        <button id="sidebarToggle" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
-          <i class="fas fa-bars text-xl"></i>
-        </button>
-        
-        <!-- Right side buttons (icons only) -->
-        <div class="flex items-center space-x-2">
-          <!-- Language Toggle Button -->
-          <button id="languageToggle" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300 flex items-center space-x-1">
-            <span id="currentFlag" class="text-lg">🇪🇸</span>
-            <span id="currentLang" class="text-sm font-medium hidden sm:inline">ES</span>
-          </button>
-          
-          <!-- Download PDF Button (custom style) -->
-          <button id="downloadPDF" class="download-btn-container">
-            <div class="download-btn-wrapper">
-              <div class="download-btn-content">
-                <i class="fas fa-download"></i>
-              </div>
-              <div class="download-btn-glow"></div>
-              <div class="download-btn-particles"></div>
-            </div>
-          </button>
-          
-          <!-- Theme Toggle Button (custom toggle) -->
-          <label class="theme-toggle-container">
-            <input type="checkbox" id="themeToggle" />
-            <div class="checkbox-wrapper">
-              <div class="checkmark"></div>
-              <div class="nebula-glow"></div>
-              <div class="sparkle-container"></div>
-            </div>
-          </label>
-        </div>
-      </div>
-      
-      <!-- Mobile Menu (Hidden by default) - Solo visible en móvil -->
-      <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 transition-colors duration-300 shadow-lg">
-        <div class="py-2">
-          <a href="#about" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-user w-5 mr-3 text-gray-400"></i>
-            Sobre mí
-          </a>
-          <a href="#specialties" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-star w-5 mr-3 text-gray-400"></i>
-            Especialidades
-          </a>
-          <a href="#experience" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-briefcase w-5 mr-3 text-gray-400"></i>
-            Experiencia
-          </a>
-          <a href="#skills" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-code w-5 mr-3 text-gray-400"></i>
-            Habilidades
-          </a>
-          <a href="#education" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-graduation-cap w-5 mr-3 text-gray-400"></i>
-            Educación
-          </a>
-          <a href="#projects" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-rocket w-5 mr-3 text-gray-400"></i>
-            Proyectos
-          </a>
-          <a href="#certifications" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-certificate w-5 mr-3 text-gray-400"></i>
-            Certificaciones
-          </a>
-          <a href="#languages" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link border-b border-gray-100 dark:border-gray-700">
-            <i class="fas fa-language w-5 mr-3 text-gray-400"></i>
-            Idiomas
-          </a>
-          <a href="#contact" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mobile-menu-link">
-            <i class="fas fa-envelope w-5 mr-3 text-gray-400"></i>
-            Contacto
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Sidebar para dispositivos grandes -->
-  <aside id="sidebar" class="fixed left-0 top-0 h-full w-16 bg-white dark:bg-gray-800 shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out z-40 hidden lg:flex flex-col border-r border-gray-200 dark:border-gray-700">
-    <!-- Logo/Brand area -->
-    <div class="flex items-center justify-center h-16 border-b border-gray-200 dark:border-gray-700">
-      <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-        <span class="text-white font-bold text-sm">AS</span>
-      </div>
-    </div>
-    
-    <!-- Navigation items -->
-    <nav class="flex-1 py-4">
-      <div class="space-y-2">
-        <a href="#about" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-user text-lg"></i>
-          <div class="tooltip">Sobre mí</div>
-        </a>
-        
-        <a href="#specialties" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-star text-lg"></i>
-          <div class="tooltip">Especialidades</div>
-        </a>
-        
-        <a href="#experience" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-briefcase text-lg"></i>
-          <div class="tooltip">Experiencia</div>
-        </a>
-        
-        <a href="#skills" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-code text-lg"></i>
-          <div class="tooltip">Habilidades</div>
-        </a>
-        
-        <a href="#education" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-graduation-cap text-lg"></i>
-          <div class="tooltip">Educación</div>
-        </a>
-        
-        <a href="#projects" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-rocket text-lg"></i>
-          <div class="tooltip">Proyectos</div>
-        </a>
-        
-        <a href="#certifications" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-certificate text-lg"></i>
-          <div class="tooltip">Certificaciones</div>
-        </a>
-        
-        <a href="#languages" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-language text-lg"></i>
-          <div class="tooltip">Idiomas</div>
-        </a>
-        <a href="#contact" class="sidebar-item group relative flex items-center justify-center w-full h-12 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-all duration-200">
-          <i class="fas fa-envelope text-lg"></i>
-          <div class="tooltip">Contacto</div>
-        </a>
-      </div>
-    </nav>
-  </aside>
-
-  <!-- Overlay para cerrar sidebar al hacer click fuera -->
-  <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden lg:block opacity-0 pointer-events-none transition-opacity duration-300"></div>
-
-  <!-- Main Container -->
-  <div class="container">
-    <!-- Header Section -->
-    <div id="header">
-      <!-- Content will be loaded by JavaScript -->
-    </div>
-
-            <!-- Summary Section -->
-        <section id="about" class="mb-12">
-            <div id="summaryContainer">
-                <!-- Summary will be loaded by JavaScript -->
-            </div>
-        </section>
-
-        <!-- Specialties Section -->
-        <section id="specialties" class="mb-12">
-            <div class="modern-card p-8">
-                <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Áreas de Especialización</h2>
-                <div id="specialtiesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Specialties will be loaded by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="mb-12">
-      <div class="modern-card p-8">
-        <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Experiencia Profesional</h2>
-        <div id="experienceContainer" class="space-y-8">
-          <!-- Experience items will be loaded here by JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="mb-12">
-      <div class="modern-card p-8">
-        <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Habilidades Técnicas</h2>
-        <div id="skillsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Skills will be loaded here by JavaScript -->
-        </div>
-      </div>
-    </section>
-
-            <!-- Education Section -->
-        <section id="education" class="mb-12">
-            <div class="modern-card p-8">
-                <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Educación</h2>
-                <div id="educationContainer" class="space-y-6">
-                    <!-- Education items will be loaded here by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="mb-12">
-            <div class="modern-card p-8">
-                <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Proyectos Destacados</h2>
-                <div id="projectsContainer" class="space-y-6">
-                    <!-- Projects will be loaded by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="mb-12">
-            <div class="modern-card p-8">
-                <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Certificaciones</h2>
-                <div id="certificationsContainer" class="space-y-6">
-                    <!-- Certifications will be loaded here by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Languages Section -->
-        <section id="languages" class="mb-12">
-            <div class="modern-card p-8">
-                <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">Idiomas</h2>
-                <div id="languagesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Languages will be loaded here by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Behavioral Analysis Unlock -->
-        <div id="unlockContainer" class="mb-8 text-center">
-            <div class="max-w-xl mx-auto">
-                <div class="mb-4">
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Análisis Comportamental</h3>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                        Sistema de análisis que revela insights sobre tus patrones de navegación y comportamiento.
-                    </p>
-                </div>
-                <button id="unlockFeaturesBtn" class="unlock-features-btn group relative overflow-hidden text-white font-semibold py-2.5 px-6 rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105">
-                    <div class="relative flex items-center space-x-2">
-                        <i class="fas fa-chart-line"></i>
-                        <span>Ver Análisis de Comportamiento</span>
-                        <i class="fas fa-arrow-right text-sm opacity-70 group-hover:translate-x-1 transition-transform duration-300"></i>
-                    </div>
-                </button>
-                <p id="privacyNote" class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                    Datos procesados localmente • Privacidad garantizada
-                </p>
-            </div>
-        </div>
-
-        <!-- Behavioral Analysis Section (Initially Hidden) -->
-        <section id="curiosities" class="mb-12 hidden opacity-0 transform translate-y-8">
-            <div class="modern-card p-8 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-500/10 to-slate-500/10 rounded-full blur-3xl"></div>
-                <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-slate-500/10 to-gray-500/10 rounded-full blur-2xl"></div>
-                <div class="relative">
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-                        <div>
-                            <h2 class="section-header text-3xl font-bold text-gray-900 dark:text-gray-100 flex items-center mb-2">
-                                <i class="fas fa-user-analytics mr-3 text-slate-600 dark:text-slate-400"></i>
-                                Qué Sé Sobre Ti
-                            </h2>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm max-w-2xl">
-                                Basado en tu comportamiento de navegación, tiempo de permanencia y patrones de interacción, 
-                                aquí tienes un análisis profesional de tu sesión.
-                            </p>
-                        </div>
-                        <div class="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400 mt-4 md:mt-0">
-                            <div class="w-2 h-2 bg-slate-500 rounded-full animate-pulse"></div>
-                            <span class="font-medium">Análisis en Tiempo Real</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Interaction Patterns Analysis -->
-                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-fire text-white text-xl"></i>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Patrones de Interacción</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
-                                    Análisis visual de tus zonas de mayor interés y comportamiento de navegación. 
-                                    Revela qué secciones han captado más tu atención.
-                                </p>
-                                <div class="flex flex-wrap gap-2">
-                                    <button id="toggleHeatmap" class="heatmap-toggle-btn bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 transform hover:scale-105">
-                                        <i class="fas fa-eye mr-2"></i>
-                                        <span id="heatmapBtnText">Ver Mapa de Calor</span>
-                                    </button>
-                                    <button id="clearHeatmap" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300">
-                                        <i class="fas fa-trash-alt mr-2"></i>
-                                        Reset
-                                    </button>
-                                </div>
-                                <div id="heatmapStats" class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                                    <span id="interactionCount">Analizando patrones...</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Behavioral Timeline Analysis -->
-                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-xl p-6 border border-emerald-200 dark:border-emerald-700">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-chart-line text-white text-xl"></i>
-                            </div>
-                            <div class="flex-1">
-                                <h3 id="temporalAnalysisTitle" class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Análisis Temporal</h3>
-                                <p id="temporalDescription" class="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
-                                    Timeline detallado de tu sesión: tiempo activo, pausas, cambios de foco y 
-                                    patrones de engagement con el contenido.
-                                </p>
-                                
-                                <!-- Resumen compacto -->
-                                <div id="activitySummary" class="mb-4 p-3 bg-white/50 dark:bg-gray-800/50 rounded-lg">
-                                    <div class="flex items-center space-x-2">
-                                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                                        <span id="activitySummaryText" class="text-sm font-medium">Analizando sesión...</span>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex flex-wrap gap-2">
-                                    <button id="toggleActivityPanel" class="activity-toggle-btn bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 transform hover:scale-105">
-                                        <i class="fas fa-chart-area mr-2"></i>
-                                        <span id="activityBtnText">Ver Timeline</span>
-                                    </button>
-                                    <button id="clearActivityData" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300">
-                                        <i class="fas fa-refresh mr-2"></i>
-                                        <span id="clearActivityDataText">Reset Sesión</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Panel expandible -->
-                        <div id="activityPanel" class="hidden mt-6 border-t border-emerald-200 dark:border-emerald-700 pt-6">
-                            <!-- Métricas -->
-                            <div id="activityMetrics" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                                <!-- Las métricas se cargarán aquí -->
-                            </div>
-                            
-                            <!-- Visual Timeline -->
-                            <div id="activityTimeline" class="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4 mb-4">
-                                <h4 id="visualTimelineTitle" class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center">
-                                    <i class="fas fa-chart-bar mr-2 text-emerald-500"></i>
-                                    <span id="visualTimelineTitleText">Timeline Visual</span>
-                                </h4>
-                                <div id="visualTimelineContainer" class="mb-4">
-                                    <!-- Timeline visual se cargará aquí -->
-                                </div>
-                                <div class="flex items-center justify-center space-x-4 text-xs">
-                                    <div class="flex items-center space-x-1">
-                                        <div class="w-3 h-3 bg-green-500 rounded"></div>
-                                        <span id="activeStatusLabel" class="text-gray-600 dark:text-gray-400">Activo</span>
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <div class="w-3 h-3 bg-orange-500 rounded"></div>
-                                        <span id="inactiveStatusLabel" class="text-gray-600 dark:text-gray-400">Inactivo</span>
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <div class="w-3 h-3 bg-red-500 rounded"></div>
-                                        <span id="awayStatusLabel" class="text-gray-600 dark:text-gray-400">Fuera</span>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Detailed Timeline -->
-                            <div id="detailedTimeline" class="bg-white/50 dark:bg-gray-800/50 rounded-lg p-4">
-                                <div class="flex items-center justify-between mb-3">
-                                    <h4 id="detailedHistoryTitle" class="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center">
-                                        <i class="fas fa-history mr-2 text-emerald-500"></i>
-                                        <span id="detailedHistoryTitleText">Historial Detallado</span>
-                                    </h4>
-                                    <button id="toggleDetailedHistory" class="text-gray-500 hover:text-emerald-600 dark:text-gray-400 dark:hover:text-emerald-400 transition-colors duration-200 p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
-                                        <i class="fas fa-chevron-up text-xs" id="detailToggleIcon"></i>
-                                    </button>
-                                </div>
-                                <div id="timelineContainer" class="space-y-2 max-h-64 overflow-y-auto overflow-x-hidden transition-all duration-300" style="max-height: 16rem; overflow-y: auto;">
-                                    <!-- Timeline detallado se cargará aquí -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-8">
-    <div class="container">
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300">
-        <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6 pb-4 border-b border-gray-200 dark:border-gray-700">¿Hablamos?</h2>
-        <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-          Estoy siempre abierto a nuevas oportunidades y colaboraciones.
-          No dudes en contactarme si crees que puedo aportar valor a tu proyecto.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="mailto:alejandrosanchezm@usal.es" class="btn-primary">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-            </svg>
-            Enviar Email
-          </a>
-          <a href="tel:639411718" class="btn-primary">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-            </svg>
-            Llamar
-          </a>
-          <a href="https://linkedin.com/in/alejandro-sánchez-marcos-" target="_blank" class="btn-primary">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd"
-                d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z"
-                clip-rule="evenodd" />
-            </svg>
-            LinkedIn
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-      <!-- Scroll to Top Button -->
-    <button id="scrollToTop" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 opacity-0 pointer-events-none z-40">
-        <i class="fas fa-chevron-up text-lg"></i>
-    </button>
-
-    <!-- Loading indicator -->
-    <div id="loadingIndicator" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white p-6 rounded-lg flex items-center space-x-3">
-            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-            <span class="text-gray-700">Generando PDF...</span>
-        </div>
-    </div>
-
-    <!-- Privacy Consent Banner -->
-    <div id="privacyBanner" class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 shadow-2xl z-50 transform translate-y-full transition-transform duration-500 ease-out">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div class="flex-1">
-                    <div class="flex items-start space-x-3">
-                        <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <i class="fas fa-shield-alt text-blue-600 dark:text-blue-400 text-sm"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">Análisis de Comportamiento</h3>
-                            <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
-                                Este CV incluye funcionalidades de análisis que pueden registrar tu interacción (clics, movimiento del ratón, tiempo de permanencia). 
-                                <strong>Todos los datos se procesan localmente</strong> y no se envían a ningún servidor externo.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
-                    <button id="acceptTracking" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center justify-center">
-                        <i class="fas fa-check mr-2"></i>
-                        Permitir Análisis
-                    </button>
-                    <button id="declineTracking" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center justify-center">
-                        <i class="fas fa-times mr-2"></i>
-                        Solo Navegación
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Heatmap Canvas -->
-    <canvas id="heatmapCanvas" class="pointer-events-none hidden" style="position: absolute; top: 0; left: 0; z-index: 9998;"></canvas>
-
-  <!-- CV Data (embedded for local file compatibility) -->
-  <script>
-    window.CV_DATA = {
-      "personalInfo": {
-        "name": "Alejandro Sánchez Marcos",
-        "title": "Software Engineer",
-        "location": "Barcelona, Cataluña, España",
-        "email": "alejandrosanchezm@usal.es",
-        "phone": "639411718",
-        "linkedin": "linkedin.com/in/alejandro-sánchez-marcos-",
-        "photo": "images/profile.jpeg"
-      },
-      "summary": " Ingeniero Informático con varios años de experiencia en un perfil multidisciplinar. Mi día a día se mueve entre Python y React, pero lo que realmente me define no es el stack, sino la capacidad de analizar un problema y encontrar una solución eficiente y adaptada a cada caso. He participado en proyectos que van desde aplicaciones web hasta soluciones de Big Data, con un enfoque especial en que la tecnología tenga un impacto real. Me gusta trabajar con mis compañeros, intercambiar ideas y aprender de otros enfoques. Creo que la colaboración es necesaria para crecer en todos los aspectos laborales.",
-  "specialties": [
-    {
-      "title": "Desarrollador Web",
-      "icon": "fas fa-globe",
-      "color": "blue",
-      "description": "Desarrollo fullstack con React, Python, FastAPI y arquitecturas modernas",
-      "technologies": ["React", "Python", "FastAPI", "TypeScript", "PostgreSQL"]
-    },
-    {
-      "title": "Científico de Datos",
-      "icon": "fas fa-chart-line",
-      "color": "green",
-      "description": "Análisis de datos, machine learning y extracción de insights",
-      "technologies": ["Pandas", "Jupyter", "Scikit-learn", "Python", "Análisis estadístico"]
-    },
-    {
-      "title": "Ingeniero Big Data",
-      "icon": "fas fa-database",
-      "color": "orange",
-      "description": "Procesamiento de grandes volúmenes de datos y arquitecturas distribuidas",
-      "technologies": ["Kafka", "Elasticsearch", "Clickhouse", "KSQLDB", "Arquitecturas distribuidas"]
-    },
-    {
-      "title": "Observabilidad",
-      "icon": "fas fa-eye",
-      "color": "purple",
-      "description": "Monitoreo, logging, métricas y trazabilidad de sistemas distribuidos",
-      "technologies": ["Grafana", "Prometheus", "Elasticsearch", "Kibana", "Métricas", "APM"]
-    }
-  ],
-        "experience": [
-    {
-      "company": "Sfy, Soft For You",
-      "position": "Tech Lead",
-      "duration": "feb. 2023 - actualidad · 2 años 7 meses",
-      "location": "Barcelona, Cataluña, España · Híbrido",
-      "type": "Jornada completa",
-      "sector": "Banca y Observabilidad",
-      "description": "Progresión profesional dentro de un equipo multidisciplinar y ágil, evolucionando desde Fullstack Engineer hasta Tech Lead. Responsable del desarrollo, diseño de soluciones y coordinación de equipo en un producto en constante evolución.",
-      "technologies": ["FastAPI", "Python", "React", "TypeScript", "Elasticsearch", "Redis", "Pandas", "Kubernetes", "Docker", "Clickhouse", "Kafka", "Flutter", "FastAPI", "Celery", "PostgreSQL", "Jupyter", "Git", "KSQL", "Vite"],
-      "logo": "images/plexus_sfy.jpeg",
-      "category": "software",
-      "careerProgression": [
-        {
-          "role": "Tech Lead",
-          "period": "feb. 2024 - actualidad",
-          "responsibilities": "Contacto directo con cliente, gestión de proyecto, coordinación de equipo, diseño e implementación de soluciones y mentoría técnica del equipo."
-        },
-        {
-          "role": "Fullstack Engineer",
-          "period": "feb. 2023 - feb. 2024",
-          "responsibilities": "Desarrollo full-stack, participación en diseño de soluciones, implementación de funcionalidades y despliegue de aplicaciones."
-        }
-      ]
-    },
-    {
-      "company": "Deloitte",
-      "position": "Fullstack Developer - Analyst",
-      "duration": "oct. 2021 - feb. 2023 · 1 año 5 meses",
-      "location": "Barcelona, Cataluña, España",
-      "type": "Jornada completa",
-      "sector": "Sector Público",
-      "description": "Mantenimiento de distintas aplicaciones web, afrontando tareas de distintos ámbitos: Evaluación, codificación y resolución de incidencias. Planificación, estimación y desarrollo de evolutivos. Desarrollo de documentación. Análisis de rendimiento de las aplicaciones. Utilizando metodologías Scrum para la organización, y metodologías DevOps para el desarrollo de los proyectos.",
-      "technologies": ["Django", "Angular", "Vue.js", "PostgreSQL", "OracleDB", "Redis", "Pentaho", "Kubernetes", "Python", "Celery", "Git", "DevOps", "Scrum"],
-      "logo": "images/deloitte.jpeg",
-      "category": "software",
-      "keyTasks": ["Desarrollo full-stack", "Resolución de incidencias", "Desarrollo de evolutivos", "Análisis de rendimiento", "Metodologías ágiles", "DevOps"]
-    },
-    {
-      "company": "Grupo de Investigación BISITE",
-      "position": "Data Scientist - Prácticas",
-      "duration": "jun. 2020 - ago. 2020 · 3 meses",
-      "location": "Salamanca, Castilla y León, España",
-      "type": "Contrato de prácticas",
-      "sector": "Investigación Académica",
-      "description": "Me formé en Ciencia de datos e inteligencia artificial, utilizando el entorno de Jupyter, Pandas, Numpy como herramienta principal. Llevé a cabo el desarrollo de Notebooks para el procesamiento de datos y extracción del conocimiento, así como desarrollar a partir de ellos modelos de inteligencia artificial y API Rest en Flask.",
-      "technologies": ["Flask", "Python", "Scikit-learn", "Pandas", "Jupyter", "Git"],
-      "logo": "images/bisite.jpeg",
-      "category": "software",
-      "keyTasks": ["Ciencia de datos", "Machine Learning", "Desarrollo de APIs", "Procesamiento de datos", "Investigación aplicada"]
-    },
-    {
-      "company": "Rockbotic",
-      "position": "Profesor Extraescolares Robótica",
-      "duration": "feb. 2019 - jun. 2019 · 5 meses",
-      "location": "Salamanca y alrededores, España",
-      "type": "Jornada parcial",
-      "description": "Profesor de Actividades Extraescolares relacionadas con la Robótica y las nuevas tecnologías, para niños entre 6 y 12 años aproximadamente.",
-      "technologies": [],
-      "logo": "images/rockbotic.jpeg",
-      "category": "other"
-    },
-    {
-      "company": "Profesor Particular",
-      "position": "Profesor de Informática y Matemáticas",
-      "duration": "2018 - 2019 · 1 año",
-      "location": "Salamanca, España",
-      "type": "Autónomo",
-      "sector": "Educación Privada",
-      "description": "Clases particulares de informática y matemáticas a estudiantes de diferentes niveles educativos. Adaptación de metodologías de enseñanza según las necesidades individuales de cada alumno, preparación de material didáctico y seguimiento del progreso académico.",
-      "technologies": [],
-      "logo": "",
-      "category": "other",
-      "keyTasks": ["Docencia personalizada", "Preparación de material didáctico", "Seguimiento académico", "Metodologías adaptativas"]
-    },
-    {
-      "company": "La Piñata Charra",
-      "position": "Cuidado infantil en Eventos",
-      "duration": "abr. 2018 - may. 2018 · 2 meses",
-      "location": "Salamanca, Castilla y León, España",
-      "type": "Contrato temporal",
-      "description": "Llamadas puntuales para realizar de Monitor de Tiempo libre en eventos, cuidando a los niños y proponiéndoles juegos, así como cuidándoles durante la comida.",
-      "technologies": [],
-      "logo": "images/pinata.jpg",
-      "category": "other"
-    },
-    {
-      "company": "TURMA OCIO",
-      "position": "Monitor de Ocio y Tiempo Libre",
-      "duration": "may. 2017 - may. 2017 · 1 mes",
-      "location": "Ávila",
-      "type": "Contrato temporal",
-      "description": "Monitor durante dos semanas en un campamento bilingüe de la empresa Turma en la Sierra de Gredos, Ávila.",
-      "technologies": [],
-      "logo": "images/turma.jpeg",
-      "category": "other"
-    },
-    {
-      "company": "PizzaExpress",
-      "position": "Encargado de limpieza",
-      "duration": "ene. 2016 - jun. 2016 · 6 meses",
-      "location": "London, Reino Unido",
-      "type": "Jornada completa",
-      "description": "Encargado de la limpieza de locales, mobiliario, máquinas y menaje de distintos restaurantes de Londres. También me encargaba de la organización de los repartos de comida con su correspondiente etiquetado y envasado, y como apoyo en otros puestos cuando era necesario.",
-      "technologies": [],
-      "logo": "images/pizzaexpress.jpeg",
-      "category": "other"
-    }
-  ],
-      "education": [
-        {
-          "institution": "Universidad de Salamanca",
-          "degree": "Grado en Ingeniería Informática",
-          "duration": "ene. 2017 - jul. 2021",
-          "location": "Salamanca, España",
-          "logo": "images/usal.jpeg"
-        },
-        {
-          "institution": "Alma Mater Studiorum - Università di Bologna",
-          "degree": "Grado en Ingeniería Informática",
-          "duration": "2019 - 2020",
-          "location": "Bologna, Italia",
-          "note": "Erasmus",
-          "logo": "images/bologna.jpeg"
-        }
-      ],
-        "skills": {
-    "backend": [
-      {"name": "Python", "level": 5},
-      {"name": "FastAPI", "level": 5},
-      {"name": "Celery", "level": 5},
-      {"name": "SQLAlchemy", "level": 5},
-      {"name": "Alembic", "level": 5},
-      {"name": "Django", "level": 3},
-      {"name": "Flask", "level": 4}
-    ],
-    "frontend": [
-      {"name": "React.js", "level": 4},
-      {"name": "JavaScript", "level": 4},
-      {"name": "Vite", "level": 4},
-      {"name": "TypeScript", "level": 3},
-      {"name": "Vue.js", "level": 2},
-      {"name": "Angular", "level": 2}
-    ],
-    "mobile": [
-      {"name": "Flutter", "level": 1},
-      {"name": "Dart", "level": 1}
-    ],
-    "databases": [
-      {"name": "PostgreSQL", "level": 5},
-      {"name": "Redis", "level": 5},
-      {"name": "OracleDB", "level": 2},
-      {"name": "MongoDB", "level": 2},
-      {"name": "Elasticsearch", "level": 4},
-      {"name": "Clickhouse", "level": 3}
-    ],
-    "infrastructure": [
-      {"name": "Docker", "level": 3},
-      {"name": "Kubernetes", "level": 2},
-      {"name": "Git", "level": 4},
-      {"name": "Linux", "level": 4},
-      {"name": "macOS", "level": 4},
-      {"name": "Grafana", "level": 4},
-      {"name": "Prometheus", "level": 3},
-    ],
-    "dataScience": [
-      {"name": "Pandas", "level": 4},
-      {"name": "Jupyter", "level": 4},
-      {"name": "Scikit-learn", "level": 3}
-    ],
-    "bigData": [
-      {"name": "Kafka", "level": 3},
-      {"name": "KSQLDB", "level": 3},
-      {"name": "Pentaho", "level": 2}
-    ],
-    "tools": [
-      {"name": "Suite Atlassian (Jira/Confluence)", "level": 4},
-      {"name": "Microsoft Office", "level": 3},
-      {"name": "GitHub/GitLab", "level": 3},
-      {"name": "Lens", "level": 3},
-      {"name": "Adobe Illustrator", "level": 2},
-      {"name": "Adobe Photoshop", "level": 2},
-      {"name": "Rally", "level": 2},
-      {"name": "Postman", "level": 4},
-    ]
-  },
-  "projects": [
-    {
-      "title": "Plataforma Web de Pruebas Psicotécnicas con Análisis de Comportamiento",
-      "duration": "2022 - 2023",
-      "company": "Colaboración con Psicólogo Profesional",
-      "type": "Proof of Concept (POC)",
-      "description": "Desarrollo de una prueba de concepto para una plataforma web innovadora de evaluación psicotécnica. El proyecto integra la administración de pruebas psicológicas tradicionales con análisis avanzado de patrones de comportamiento del usuario durante la realización de las pruebas. Incluye métricas de tiempo de respuesta, patrones de navegación, y análisis de interacciones para proporcionar insights adicionales sobre el perfil psicológico del evaluado, complementando los resultados tradicionales con datos de comportamiento digital.",
-      "technologies": ["JavaScript", "Python", "Data Analytics", "Behavioral Analysis", "Web Development"]
-    },
-    {
-      "title": "Diseño e Implementación de una herramienta para la predicción de la patogenicidad de variantes genéticas (TFG)",
-      "duration": "ene. 2021 - jul. 2021",
-      "company": "Grupo de Investigación BISITE",
-      "type": "Trabajo de Fin de Grado",
-      "description": "Trabajo de Fin de Grado desarrollado en colaboración con el Grupo de Investigación BISITE. Consistió en un estudio completo de Ciencia de Datos sobre datasets genéticos para generar un modelo de inteligencia artificial capaz de predecir la patogenicidad de variantes genéticas (SNP). El proyecto incluyó el desarrollo de una aplicación web que permite a los usuarios realizar peticiones de predicción de forma interactiva.",
-      "technologies": ["Python", "Machine Learning", "Flask", "Pandas", "Scikit-learn", "Jupyter"]
-    }
-  ],
-        "certifications": [
-    {
-      "title": "Introducción a la Inteligencia Artificial: aprendizaje automático y redes neuronales",
-      "issuer": "Universidad de Salamanca",
-      "date": "dic. 2017",
-      "logo": "images/usal.jpeg",
-      "description": "Curso certificado sobre fundamentos de inteligencia artificial, aprendizaje automático y redes neuronales."
-    },
-    {
-      "title": "Monitor de Ocio y Tiempo Libre",
-      "issuer": "TURMA OCIO",
-      "date": "jul. 2016",
-      "logo": "images/turma.jpeg",
-      "description": "Certificación oficial para el desarrollo de actividades de ocio y tiempo libre con menores."
-    }
-  ],
-        "languages": [
-    {
-      "language": "Español",
-      "level": "Nativo",
-      "proficiency": 100
-    },
-    {
-      "language": "Inglés",
-      "level": "Alto",
-      "proficiency": 85
-    },
-    {
-      "language": "Italiano",
-      "level": "Conversacional Básico/Intermedio",
-      "proficiency": 65
-    },
-    {
-      "language": "Catalán",
-      "level": "Básico",
-      "proficiency": 40
-    }
-  ]
-    };
-  </script>
-
-  <!-- Scripts -->
-  <!-- jsPDF library for PDF generation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  
-  <script src="scripts/translations.js"></script>
-  <script src="scripts/language-manager.js"></script>
-  <script src="scripts/main.js"></script>
-  <script src="scripts/pdf-generator.js"></script>
-
-  <script>
-    // Initialize CV App
-    document.addEventListener('DOMContentLoaded', () => {
-      // Initialize in the correct order
-      console.log('Initializing CV application...');
-      
-      // First initialize language manager (it will wait for CV content)
-      window.languageManager = new LanguageManager();
-      
-      // Then initialize CV app (it will notify language manager when ready)
-      window.cvApp = new CVApp();
-      
-      // Initialize other components
-      window.pdfGenerator = new PDFGenerator();
-      window.heatmapTracker = new HeatmapTracker();
-      window.activityTracker = new ActivityTracker();
-      
-      // Setup activity tracker event listeners
-      window.activityTracker.setupEventListeners();
-    });
-  </script>
-</body>
-
-</html>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandro Sánchez Marcos · Servicios de ingeniería de software</title>
+<meta name="description" content="Desarrollo de producto, automatización, análisis de datos y modernización de software. Explora cómo podemos trabajar juntos y consulta mi CV.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,48,450;1,48,450&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f4ec;color:#222823;font:16px/1.5 'IBM Plex Sans',Arial,sans-serif;--g:#284d3d;--r:#a34b32;--line:#c5ccbe;--serif:'Newsreader',Georgia,serif;width:min(90%,1120px)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+header,footer,.brand,.legend,.action,button,summary{display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--g);font-size:14px}.brand{gap:12px;font-weight:600;font-size:16px}
+main{display:grid;grid-template-columns:39% 54%;justify-content:space-between;margin:clamp(36px,6vh,84px) 0}
+small,.legend,footer{font:12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--g)}
+small:before{content:'';display:inline-block;width:25px;border-top:2px solid var(--r);vertical-align:middle;margin-right:12px}
+h1,h2{font:450 clamp(44px,4.7vw,62px)/1 var(--serif);letter-spacing:-.043em;margin:28px 0 15px}
+em{color:var(--g)}p{color:#48554b;margin:0 0 24px;max-width:48ch}nav{margin:34px 0 26px;border-top:1px solid var(--line)}
+button{cursor:pointer;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;padding:19px 14px;font:500 17px 'IBM Plex Sans',Arial;text-align:left;gap:18px}
+button span{font:12px monospace;color:#67756b}button b{margin-left:auto;font:22px Arial;color:var(--g)}button:hover{background:#e8ebe1}button[aria-pressed=true]{color:white;background:var(--g)}button[aria-pressed=true] span,button[aria-pressed=true] b{color:#f5eede}
+.direct{font-size:14px}.direct a{border-bottom:1px solid}
+figure{margin:0;position:relative;background:#e6eadf;overflow:hidden}.legend{position:absolute;top:17px;left:20px;right:20px;font-size:11px}.legend span:first-child{color:#893e29}figure svg{width:100%;display:block}
+h2{font-size:clamp(30px,3vw,39px);margin:28px 0 12px;line-height:1.08}article p{max-width:61ch;margin-bottom:20px}
+details{border-block:1px solid var(--line);font-size:15px}summary{cursor:pointer;padding:15px 0;gap:12px;font-weight:500;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:22px Arial;color:var(--r)}details[open] summary:after{content:'−'}
+.action{margin-top:24px;width:fit-content;padding:14px 22px;background:var(--g);color:white;gap:28px;font-weight:500}.action:hover{background:#193a2c;text-decoration:none}
+footer{padding:21px 0;border-top:1px solid var(--line);font-size:11px}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+@media(max-width:800px){body{max-width:600px}main{display:block;margin:30px 0}header{height:66px;font-size:13px}.brand{font-size:14px;gap:6px}.brand svg{width:30px}h1{font-size:clamp(35px,8vw,46px);margin:18px 0 12px}h1 br{display:none}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:none;margin:20px 0}button{border:1px solid var(--line);padding:11px;font-size:15px;gap:6px}button b,button span{display:none}.direct{display:none}.legend{top:9px;left:12px;right:12px;font-size:10px}h2{margin-top:21px}.action{width:100%}footer{font-size:10px}}
+</style>
+<style>
+.page-nav{display:inline-flex;align-items:center;gap:0;flex:none;width:auto;margin:0;border:1px solid #365744;font:500 14px/1.2 'IBM Plex Sans',Arial,sans-serif}
+.page-nav a{padding:12px 17px;text-decoration:none;color:#284d3d;white-space:nowrap}
+.page-nav a[aria-current]{background:#284d3d;color:#f6f4ec}
+.page-nav a:not([aria-current]):hover{background:#e2e8de;color:#203b2e}
+.page-nav a:focus-visible{outline:2px solid #a34b32;outline-offset:3px}
+@media(max-width:1020px){#inicio .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 0;gap:15px}#inicio nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;gap:9px 18px;flex-wrap:wrap}}
+@media(max-width:550px){.page-nav{font-size:13px}.page-nav a{padding:12px 10px}#inicio .wrap{gap:14px 6px}#inicio .identity{font-size:15px}#inicio nav{gap:9px 14px}.brand svg{display:none}}
+@media(max-width:350px){.page-nav a{padding:11px 7px}.brand,#inicio .identity{font-size:13px}}
+</style><header><a class="brand" href="index.html"><svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#284d3d" id="mark"></svg>Alejandro Sánchez</a><div class="page-nav" role="navigation" aria-label="Páginas"><a href="index.html" aria-current="page">Servicios</a><a href="cv.html">CV</a></div></header>
+<main><section><small>Colaboraciones</small><h1>¿Qué necesitas <br><em>resolver?</em></h1><p>Elige lo que más se parece a tu situación y te cuento cómo empezaría a trabajar contigo.</p>
+<nav aria-label="Necesidades del proyecto"></nav>
+<p class="direct">¿Es algo distinto? <a id="direct">Cuéntamelo ↗</a></p></section>
+<article aria-live="polite"><figure><div class="legend"><span id="num"></span><span id="caption"></span></div>
+<svg viewBox="0 0 600 292" fill="none" stroke="#345542" stroke-linejoin="round" aria-hidden="true" id="art"></svg></figure>
+<h2></h2><p id="approach"></p><details><summary></summary><p id="example"></p></details>
+<a class="action" href="https://www.linkedin.com/in/alejandro-s%C3%A1nchez-marcos-/" target="_blank" rel="noopener">Hablar de mi proyecto en LinkedIn <span>↗</span></a></article></main>
+<footer><span>Alejandro Sánchez</span><a href="cv.html#proyectos">Ver proyectos ↗</a></footer>
+<script>
+const $=q=>document.querySelector(q);
+$('#direct').href=$('.action').href;
+const cases=[
+['Crear un producto','Prototipo','De la idea al primer prototipo','Empezaría por una tarea que alguien necesite hacer con tu producto. Construiríamos una primera versión para probarla con personas reales y decidir qué merece la pena desarrollar después.','Planificación inteligente de horarios','En mi herramienta de planificación, la tarea central es encontrar un horario que respete varias restricciones a la vez. Para probar una idea así, te pediría una semana real y los criterios que usas para dar un horario por bueno.'],
+['Automatizar procesos','Flujo de trabajo','¿Qué tarea repite tu equipo?','Recorreríamos juntos un caso de principio a fin, incluidas las excepciones. Elegiríamos un paso repetitivo y probaríamos cómo automatizarlo dejando las decisiones delicadas en manos de tu equipo.','Agentes de programación','He trabajado en sistemas donde varios agentes de programación comparten contexto y tienen objetivos distintos. Una decisión clave es qué información recupera cada agente y en qué punto necesita la revisión de una persona.'],
+['Aprovechar mis datos','Observabilidad','De los datos a una decisión','¿Qué pregunta te cuesta responder hoy? Revisaría cómo recoges los datos y prepararía una primera vista con una muestra real. La probaríamos con quien tiene que tomar esa decisión.','Plataforma de observabilidad','Participé en el sistema completo, desde el SDK de JavaScript que recoge los eventos hasta su procesamiento y visualización. Eso permite seguir el recorrido de un dato cuando algo en el panel no cuadra.'],
+['Modernizar un sistema','Migración modular','Mejorar el sistema por partes','Localizaríamos qué parte del sistema está frenando al equipo. Antes de sustituirla, definiríamos cómo comprobar que sigue funcionando y cómo volver atrás si hiciera falta.','Evolución de aplicaciones en Deloitte','En Deloitte trabajé en el mantenimiento de aplicaciones web, el análisis de rendimiento y la resolución de incidencias. También estimaba y desarrollaba cambios sobre aplicaciones que ya estaban en uso.']];
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),red='#a34b32',paper='#f6f4ec',green='#345542';
+$('#mark').innerHTML=repeat(5,i=>'<path transform="translate(22 22) scale('+(1-i*.19)+')" d="M-19 4Q-16 -9 -6 -15C7 -23 12 -9 18 2S7 17 -2 17S-22 16 -19 4Z"/>');
+const path=(d,c=green,w=1,f='none',attr='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" ${attr}/>`,dot=(x,y,r=4,c=red)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`;
+function draw(k){
+let s=repeat(2,j=>'<g opacity=".36" transform="'+(j?'translate(600 292) rotate(180)':'')+'">'+repeat(24,i=>path('M'+(-120+i*11)+' 320 q90 -105 20 -186 t-20 -165',green,i%5?.55:1.15))+'</g>');
+const dash='stroke-dasharray="4 5"';
+s+=repeat(4,i=>path('M'+(i%2?480:108)+' '+(i<2?54:251)+'h12m-6 -6v12',green,.85));
+function slab(x,y,w,h,t,f){
+let a=w/2,b=h/2;
+return path(`M${x-a} ${y}v${t}l${a} ${b} ${a} -${b}v-${t}`,green,1,'#aabbab')+path(`M${x} ${y+b}v${t}`)+path(`M${x-a} ${y}l${a} -${b} ${a} ${b} -${a} ${b}Z`,green,1.35,f)}
+if(k===0){
+s+=repeat(3,i=>path('M'+(169+131*i)+' 100v109',green,1,'none',dash));
+for(let i=2;i>=0;i--){
+let y=100+i*51;
+s+=slab(300,y,262,112,9,['#fbf8ee','#c5d2bf','#719280'][i])+'<g transform="translate(300 '+y+') matrix(1 .427 -1 .427 0 -56)">'+
+(i?repeat(12,j=>path('M'+(j*10+10)+' 0v131M0 '+(j*10+10)+'h131',green,.55)):
+path('M12 12h107v107H12Z M12 30h107 M44 30v89',green,1.7)+repeat(3,j=>dot(20+j*8,21,2.4))+path('M54 42h55v36H54Z',red,1.5,'#dc9e80')+repeat(3,j=>path('M54 '+(89+j*8)+'h'+(j===2?34:55),green,2)))+'</g>'}
+s+=path('M356 107l77 -46h29',red,1.2)+dot(356,107)+dot(462,61,3)
+}
+if(k===1){
+s+=repeat(10,i=>path(`M145 ${100+i*12}C210 ${100+i*12} 210 ${149+i*2} 294 ${149+i*2}S400 ${80+i*17} 457 ${80+i*17}`,i===4?red:green,i===4?3:1))+slab(300,152,125,62,15,paper)+slab(300,133,77,39,12,'#b3c5ae')+dot(300,133,7)+repeat(3,i=>dot(145,100+i*54,5,green)+dot(457,80+i*76.5,5,i===1?red:green))
+}
+if(k===2){
+s+=slab(300,200,318,123,6,paper);
+for(let j=0;j<20;j++){
+let pts=Array.from({length:61},(_,i)=>[150+i*2.5+j*7.5,200-i+j*3-122*Math.exp(-((i-24-j*.5)**2/115+(j-8)**2/40))-45*Math.exp(-((i-49)**2/60+(j-15)**2/36))]);
+s+=path('M'+pts.join('L')+'l0 0 L'+(300+j*7.5)+' '+(140+j*3)+' L'+(150+j*7.5)+' '+(200+j*3)+'Z',j===8?red:green,j===8?2:.85,j===8?'#efc5ae':paper)}
+s+=dot(280,74)+path('M280 74l59 -30h61',red)
+}
+if(k===3){
+s+=slab(300,195,308,130,8,paper);
+for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+let x=300+(i-j)*49,y=115+(i+j)*21;
+if(i===1&&j===1){s+=path('M255 86v99M345 86v99',red,1,'none',dash);continue}
+s+=slab(x,y,90,38,38,i===2?'#a7beae':paper)}
+s+=slab(300,66,90,38,38,'#db9473')+dot(300,66)
+}
+$('#art').innerHTML=s
+}
+function choose(i){
+let [label,caption,title,desc,project,example]=cases[i];
+document.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+$('details').open=false;$('#num').textContent='Fig. 0'+(i+1);$('#caption').textContent=caption;$('h2').textContent=title;$('#approach').textContent=desc;$('summary').textContent=project;$('#example').textContent=example;draw(i);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('article').animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240})
+}
+cases.forEach(([label],i)=>{let b=document.createElement('button');b.innerHTML='<span>0'+(i+1)+'</span>'+label+'<b aria-hidden="true">→</b>';b.onclick=()=>choose(i);$('nav').append(b)});choose(0)
+</script></html>
